@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generador de QR Pro | Crea Códigos Permanentes</title>
+    <!-- Google Fonts: Syne for headers, Inter for UI/Body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <div class="logo-container">
+          <span class="logo-modulares">QR</span>
+          <span class="logo-salazar">GENERATOR</span>
+        </div>
+        <div class="header-badge">PRO</div>
+      </header>
+
+      <main class="app-main">
+        <!-- Panel Izquierdo: Ajustes -->
+        <section class="panel editor-panel">
+          <div class="panel-header">
+            <h2>Personalizar QR</h2>
+            <p>Diseña un código QR permanente a la medida de tu marca.</p>
+          </div>
+
+          <!-- Preajustes Rápidos -->
+          <div class="control-group">
+            <label class="group-title">Temas Rápidos</label>
+            <div class="preset-buttons">
+              <button type="button" class="preset-btn active" data-preset="classic" title="Azul y Dorado">Estilo Clásico</button>
+              <button type="button" class="preset-btn" data-preset="gold" title="Negro y Dorado de lujo">Dorado Premium</button>
+              <button type="button" class="preset-btn" data-preset="minimal" title="Negro y Blanco minimalista">Minimalista</button>
+              <button type="button" class="preset-btn" data-preset="modern" title="Azul Eléctrico y Morado degradado">Estilo Moderno</button>
+            </div>
+          </div>
+
+          <!-- 1. Enlace de Destino -->
+          <div class="control-group">
+            <label for="url-input" class="group-title">1. Enlace de Destino</label>
+            <div class="input-wrapper">
+              <span class="input-prefix">https://</span>
+              <input type="text" id="url-input" value="" placeholder="ejemplo.com/tu-enlace" autocomplete="off" />
+            </div>
+            <p class="field-help">Este enlace se grabará de forma fija en el QR para que funcione siempre.</p>
+          </div>
+
+          <!-- 2. Formas de los Puntos y Esquinas -->
+          <div class="control-group">
+            <label class="group-title">2. Estilo de Patrones</label>
+            <div class="grid-2-col">
+              <div class="input-control">
+                <label for="dots-type">Puntos Internos</label>
+                <select id="dots-type">
+                  <option value="rounded" selected>Redondeados (Suave)</option>
+                  <option value="extra-rounded">Súper Redondeados</option>
+                  <option value="classy">Clásicos Elegantes</option>
+                  <option value="classy-rounded">Elegantes Suaves</option>
+                  <option value="dots">Círculos</option>
+                  <option value="square">Cuadrados (Estándar)</option>
+                </select>
+              </div>
+
+              <div class="input-control">
+                <label for="corners-square-type">Marco de Esquina</label>
+                <select id="corners-square-type">
+                  <option value="extra-rounded" selected>Esquina Redondeada</option>
+                  <option value="dot">Esquina Circular</option>
+                  <option value="square">Esquina Cuadrada</option>
+                  <option value="out-rounded">Esquina Inversa</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-control margin-top-sm">
+              <label for="corners-dot-type">Punto Centro de Esquina</label>
+              <select id="corners-dot-type">
+                <option value="dot" selected>Punto Circular</option>
+                <option value="square">Punto Cuadrado</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 3. Colores -->
+          <div class="control-group">
+            <label class="group-title">3. Colores y Degradados</label>
+            
+            <div class="color-mode-selector">
+              <button type="button" class="mode-btn active" data-mode="solid">Color Sólido</button>
+              <button type="button" class="mode-btn" data-mode="gradient">Degradado</button>
+            </div>
+
+            <!-- Controles Sólidos -->
+            <div id="solid-colors-container">
+              <div class="grid-2-col">
+                <div class="input-control">
+                  <label for="dots-color">Color del QR</label>
+                  <div class="color-picker-wrapper">
+                    <input type="color" id="dots-color" value="#0B3A6E" />
+                    <span class="color-hex-label">#0B3A6E</span>
+                  </div>
+                </div>
+                <div class="input-control" id="bg-color-wrapper">
+                  <label for="bg-color">Color de Fondo</label>
+                  <div class="color-picker-wrapper">
+                    <input type="color" id="bg-color" value="#ffffff" />
+                    <span class="color-hex-label">#ffffff</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Controles Degradados -->
+            <div id="gradient-colors-container" class="hidden">
+              <div class="grid-2-col">
+                <div class="input-control">
+                  <label for="gradient-color-1">Color Inicio</label>
+                  <div class="color-picker-wrapper">
+                    <input type="color" id="gradient-color-1" value="#0B3A6E" />
+                    <span class="color-hex-label">#0B3A6E</span>
+                  </div>
+                </div>
+                <div class="input-control">
+                  <label for="gradient-color-2">Color Fin</label>
+                  <div class="color-picker-wrapper">
+                    <input type="color" id="gradient-color-2" value="#C9A227" />
+                    <span class="color-hex-label">#C9A227</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-2-col margin-top-sm">
+                <div class="input-control">
+                  <label for="gradient-type">Tipo Degradado</label>
+                  <select id="gradient-type">
+                    <option value="linear" selected>Lineal</option>
+                    <option value="radial">Radial</option>
+                  </select>
+                </div>
+                <div class="input-control" id="gradient-rotation-wrapper">
+                  <label for="gradient-rotation">Ángulo: <span id="rotation-val">45</span>°</label>
+                  <input type="range" id="gradient-rotation" min="0" max="360" value="45" class="slider" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Fondo Transparente -->
+            <div class="checkbox-control margin-top-sm">
+              <input type="checkbox" id="transparent-bg" />
+              <label for="transparent-bg">Fondo transparente (Recomendado para SVG)</label>
+            </div>
+
+            <!-- Esquinas Personalizadas -->
+            <div class="checkbox-control margin-top-sm">
+              <input type="checkbox" id="custom-corners" />
+              <label for="custom-corners">Personalizar colores de las esquinas</label>
+            </div>
+
+            <!-- Controles de Color de Esquinas -->
+            <div id="corners-colors-container" class="hidden margin-top-sm">
+              <div class="grid-2-col">
+                <div class="input-control">
+                  <label for="corners-square-color">Color Marco Esquina</label>
+                  <div class="color-picker-wrapper">
+                    <input type="color" id="corners-square-color" value="#C9A227" />
+                    <span class="color-hex-label">#C9A227</span>
+                  </div>
+                </div>
+                <div class="input-control">
+                  <label for="corners-dot-color">Color Punto Central</label>
+                  <div class="color-picker-wrapper">
+                    <input type="color" id="corners-dot-color" value="#0B3A6E" />
+                    <span class="color-hex-label">#0B3A6E</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Marca e Icono Central -->
+          <div class="control-group">
+            <label class="group-title">4. Logo o Icono Central</label>
+            
+            <div class="logo-source-selector">
+              <button type="button" class="logo-source-btn active" data-source="preset">Icono Genérico</button>
+              <button type="button" class="logo-source-btn" data-source="custom">Subir Imagen</button>
+              <button type="button" class="logo-source-btn" data-source="none">Sin Logo</button>
+            </div>
+
+            <!-- Preselección de Logo -->
+            <div id="preset-logo-container" class="margin-top-sm">
+              <label for="preset-logo-select">Seleccionar Icono Central</label>
+              <select id="preset-logo-select">
+                <option value="globe" selected>Globo Terráqueo (Web)</option>
+                <option value="star">Estrella (Favorito)</option>
+                <option value="bag">Bolsa (Tienda / Negocio)</option>
+              </select>
+            </div>
+
+            <!-- Subida de Imagen -->
+            <div id="custom-logo-container" class="hidden margin-top-sm">
+              <label for="logo-file" class="file-upload-label">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                <span>Seleccionar imagen corporativa</span>
+                <span class="file-limits">PNG, JPG (Recomendado fondo transparente)</span>
+              </label>
+              <input type="file" id="logo-file" accept="image/png, image/jpeg, image/jpg" class="hidden-input" />
+              <div id="logo-preview-wrapper" class="hidden">
+                <span id="logo-filename">nombre-de-archivo.png</span>
+                <button type="button" id="remove-logo-btn" title="Quitar logo">×</button>
+              </div>
+            </div>
+
+            <!-- Parámetros del Logo -->
+            <div id="logo-sliders-container" class="margin-top-md">
+              <div class="grid-2-col">
+                <div class="input-control">
+                  <label for="logo-size">Tamaño del Logo: <span id="logo-size-val">30</span>%</label>
+                  <input type="range" id="logo-size" min="15" max="45" value="30" class="slider" />
+                </div>
+                <div class="input-control">
+                  <label for="logo-margin">Margen del Logo: <span id="logo-margin-val">10</span>px</label>
+                  <input type="range" id="logo-margin" min="0" max="25" value="10" class="slider" />
+                </div>
+              </div>
+              <p class="field-help warning-text"><strong class="warning-badge">OJO:</strong> Con logos muy grandes (+40%) se recomienda mantener el Nivel de Error en "Alto (H)".</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel Derecho: Vista Previa y Descargas -->
+        <section class="panel preview-panel">
+          <div class="preview-container">
+            <div class="preview-card">
+              <!-- Lienzo de visualización -->
+              <div class="qr-preview-wrapper">
+                <div id="qr-canvas"></div>
+                <div class="preview-shadow"></div>
+              </div>
+
+              <!-- Tamaño y Nivel de Error -->
+              <div class="preview-settings">
+                <div class="input-control">
+                  <label for="qr-size">Resolución de Exportación</label>
+                  <select id="qr-size">
+                    <option value="350">350 x 350 px (Sitios Web)</option>
+                    <option value="500" selected>500 x 500 px (Folletería)</option>
+                    <option value="1000">1000 x 1000 px (Gran Formato)</option>
+                    <option value="2000">2000 x 2000 px (Impresión Gigante)</option>
+                  </select>
+                </div>
+
+                <div class="input-control">
+                  <label for="error-correction">Nivel de Corrección</label>
+                  <select id="error-correction">
+                    <option value="L">Bajo (L) - Rápido de leer</option>
+                    <option value="M">Medio (M) - Estándar</option>
+                    <option value="Q">Quartile (Q) - Seguro</option>
+                    <option value="H" selected>Alto (H) - Recomendado con Logo</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Botones de Acción -->
+              <div class="export-actions">
+                <button type="button" id="download-svg-btn" class="btn btn-primary">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                  <span>Descargar SVG <small>(Vectorial para Impresión)</small></span>
+                </button>
+                <div class="grid-2-col margin-top-xs">
+                  <button type="button" id="download-png-btn" class="btn btn-secondary">
+                    Descargar PNG <small>(Alta Calidad)</small>
+                  </button>
+                  <button type="button" id="download-pdf-btn" class="btn btn-secondary">
+                    Descargar PDF <small>(Documento listo)</small>
+                  </button>
+                </div>
+                <button type="button" id="print-btn" class="btn btn-secondary margin-top-xs">
+                  Imprimir QR
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloque Educativo: ¿Por qué dura para siempre? -->
+          <div class="edu-card">
+            <h3 class="edu-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 16v-4M12 8h.01"/></svg>
+              ¿Por qué este QR dura para siempre?
+            </h3>
+            
+            <div class="accordion">
+              <details class="accordion-item" open>
+                <summary>Es un Código QR Estático</summary>
+                <div class="accordion-content">
+                  <p>A diferencia de los códigos QR dinámicos que te obligan a pagar suscripciones mensuales y que redirigen a través de servidores externos, este generador crea códigos **QR Estáticos**.</p>
+                  <p>Esto significa que el enlace de destino se escribe directamente en los patrones lógicos del gráfico. No requiere ninguna plataforma intermediaria, por lo que nunca vencerá y funcionará gratis de por vida.</p>
+                </div>
+              </details>
+
+              <details class="accordion-item">
+                <summary>Consejos para Impresión y Distribución</summary>
+                <div class="accordion-content">
+                  <ul>
+                    <li><strong>Usa el formato SVG:</strong> Al ser un formato vectorial, puedes expandirlo al tamaño de un camión o reducirlo al tamaño de una tarjeta de presentación y no perderá ni un solo pixel de calidad.</li>
+                    <li><strong>Contraste Seguro:</strong> Los lectores de QR necesitan contraste. El color del QR debe ser oscuro y el fondo debe ser claro. Evita usar QR claros sobre fondos claros.</li>
+                    <li><strong>Prueba antes de imprimir:</strong> Escanea el QR final en la pantalla y en papel con al menos dos teléfonos diferentes (Android e iOS) antes de mandar a imprimir a gran escala.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>© 2026 QR Generator Pro. Herramienta de generación gratuita y sin límites.</p>
+      </footer>
+    </div>
+    
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
